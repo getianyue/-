@@ -13,7 +13,7 @@ from temp_reader.service import TemperatureReadingService
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Read a temperature value from a sample image.")
+    parser = argparse.ArgumentParser(description="Read a temperature value from a sample image with Qwen VLM.")
     parser.add_argument("image", type=Path)
     parser.add_argument(
         "--device-type",

@@ -50,7 +50,7 @@ def run_e2e(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run OCR reading and visualization end to end.")
+    parser = argparse.ArgumentParser(description="Run VLM reading and visualization end to end.")
     parser.add_argument("--image", type=Path, default=ROOT / "video1.webp")
     parser.add_argument("--output", type=Path, default=None)
     parser.add_argument(
@@ -60,18 +60,16 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    _ensure_baidu_credentials()
+    _ensure_dashscope_credentials()
     summary = run_e2e(args.image, args.output, DeviceType(args.device_type))
     print(json.dumps(summary, ensure_ascii=True, indent=2))
     if summary["status"] != "ok":
         raise SystemExit(1)
 
 
-def _ensure_baidu_credentials() -> None:
-    if not os.getenv("BAIDU_OCR_API_KEY"):
-        os.environ["BAIDU_OCR_API_KEY"] = getpass.getpass("Baidu OCR API Key: ")
-    if not os.getenv("BAIDU_OCR_SECRET_KEY"):
-        os.environ["BAIDU_OCR_SECRET_KEY"] = getpass.getpass("Baidu OCR Secret Key: ")
+def _ensure_dashscope_credentials() -> None:
+    if not os.getenv("DASHSCOPE_API_KEY"):
+        os.environ["DASHSCOPE_API_KEY"] = getpass.getpass("DashScope API Key: ")
 
 
 def _summarize_result(result: dict[str, object]) -> dict[str, object]:
@@ -85,7 +83,7 @@ def _summarize_result(result: dict[str, object]) -> dict[str, object]:
     }
     if result.get("status") != "ok":
         summary["error"] = result.get("error")
-        summary["raw_ocr_text"] = result.get("raw_ocr_text")
+        summary["raw_model_text"] = result.get("raw_model_text")
     return summary
 
 

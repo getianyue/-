@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 def render_reading_label(
     image: Image.Image,
     reading: float,
-    unit: str = "°C",
+    unit: str = "\u00b0C",
 ) -> Image.Image:
     labeled = image.convert("RGB").copy()
     draw = ImageDraw.Draw(labeled)
@@ -37,7 +37,7 @@ def draw_reading_label(
     image_path: str | Path,
     output_path: str | Path,
     reading: float,
-    unit: str = "°C",
+    unit: str = "\u00b0C",
 ) -> Path:
     image_path = Path(image_path)
     output_path = Path(output_path)

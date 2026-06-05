@@ -19,7 +19,7 @@ class RoiResult:
 
 
 @dataclass(frozen=True)
-class OcrResult:
+class ModelReadingResult:
     text: str
     confidence: float | None
     raw: dict[str, object]

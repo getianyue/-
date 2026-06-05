@@ -63,18 +63,19 @@ def test_run_e2e_failure_does_not_write_output() -> None:
                 "device_type": "standard_meter",
                 "confidence": 0.0,
                 "roi_box": [67, 188, 289, 320],
-                "error": "No valid temperature reading found in OCR text.",
-                "raw_ocr_text": "",
+                "error": "No valid temperature reading found in model response.",
+                "raw_model_text": "",
             }
         ),
     )
 
     assert result["status"] == "failed"
     assert result["output_image"] is None
+    assert result["raw_model_text"] == ""
     assert not output.exists()
 
 
-def test_run_e2e_image2_fake_ocr_writes_visualization() -> None:
+def test_run_e2e_image2_fake_vlm_writes_visualization() -> None:
     output = ROOT / "outputs" / "_test_image2_result.jpg"
     if output.exists():
         output.unlink()

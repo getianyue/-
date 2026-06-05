@@ -3,7 +3,7 @@ from __future__ import annotations
 from io import BytesIO
 
 import numpy as np
-from PIL import Image, ImageEnhance, ImageOps
+from PIL import Image, ImageOps
 
 from .schemas import DeviceType, RoiResult
 
@@ -21,7 +21,7 @@ def prepare_roi(image_bytes: bytes, requested_device_type: DeviceType = DeviceTy
         raise ImageProcessingError(f"Unsupported or invalid image: {exc}") from exc
 
     if image.width < 20 or image.height < 20:
-        raise ImageProcessingError("Image is too small for OCR.")
+        raise ImageProcessingError("Image is too small for VLM reading.")
 
     detected = (
         detect_device_type(image)
@@ -131,22 +131,14 @@ def _light_lcd_mask(arr: np.ndarray) -> np.ndarray:
 
 
 def enhance_standard_meter_roi(roi: Image.Image) -> Image.Image:
-    roi = ImageOps.exif_transpose(roi).convert("L")
-    roi = ImageOps.autocontrast(roi)
-    roi = ImageEnhance.Contrast(roi).enhance(1.4)
-    return _scale_for_ocr(roi)
+    return _scale_for_vlm(ImageOps.exif_transpose(roi).convert("RGB"))
 
 
 def enhance_thermogun_roi(roi: Image.Image) -> Image.Image:
-    roi = ImageOps.exif_transpose(roi)
-    gray = ImageOps.grayscale(roi)
-    gray = ImageOps.autocontrast(gray, cutoff=0)
-    gray = ImageEnhance.Contrast(gray).enhance(1.8)
-    gray = ImageEnhance.Sharpness(gray).enhance(1.4)
-    return _scale_for_ocr(gray)
+    return _scale_for_vlm(ImageOps.exif_transpose(roi).convert("RGB"))
 
 
-def _scale_for_ocr(image: Image.Image, min_width: int = 720) -> Image.Image:
+def _scale_for_vlm(image: Image.Image, min_width: int = 720) -> Image.Image:
     if image.width >= min_width:
         return image
     ratio = min_width / image.width

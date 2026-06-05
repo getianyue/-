@@ -1,7 +1,7 @@
 [project]
 name = "temperature-gun-reader"
 version = "0.1.0"
-description = "Local API for OCR-based thermometer gun and standard meter readings."
+description = "Local API for Qwen VLM-based thermometer gun and standard meter readings."
 requires-python = ">=3.10"
 dependencies = [
     "fastapi>=0.115.0",

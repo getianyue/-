@@ -1,6 +1,8 @@
 from pathlib import Path
+from io import BytesIO
 
 import pytest
+from PIL import Image
 
 from temp_reader.image_processing import ImageProcessingError, prepare_roi
 from temp_reader.schemas import DeviceType
@@ -13,6 +15,8 @@ def test_prepare_standard_meter_sample_roi() -> None:
     assert result.detected_device_type == DeviceType.STANDARD_METER
     assert result.box is not None
     assert len(result.image_bytes) > 100
+    roi = Image.open(BytesIO(result.image_bytes))
+    assert roi.mode == "RGB"
 
 
 def test_prepare_bright_thermogun_lcd_roi() -> None:
@@ -24,6 +28,8 @@ def test_prepare_bright_thermogun_lcd_roi() -> None:
     assert 400 <= y1 <= 470
     assert 760 <= x2 <= 830
     assert 730 <= y2 <= 810
+    roi = Image.open(BytesIO(result.image_bytes))
+    assert roi.mode == "RGB"
 
 
 def test_prepare_rejects_invalid_image() -> None:
